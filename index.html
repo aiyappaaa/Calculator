@@ -1,0 +1,46 @@
+<!DOCTYPE html>                                   <!-- Tells the browser this is an HTML5 page -->
+<html lang="en">                                  <!-- Root element; "en" declares the page language -->
+<head>                                            <!-- Hidden information about the page (not visible) -->
+  <meta charset="UTF-8">                          <!-- Lets the page display symbols like ÷ and × correctly -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">  <!-- Makes the page scale well on phones -->
+  <title>Simple Calculator</title>                <!-- Text shown in the browser tab -->
+  <link rel="stylesheet" href="style.css">        <!-- Loads our styling file -->
+</head>
+<body>                                            <!-- Everything the user sees goes inside body -->
+  <div class="calculator">                        <!-- Box that holds the whole calculator -->
+    <div class="display" id="display">0</div>     <!-- The screen; id="display" lets JavaScript find it. Starts at 0 -->
+    <div class="buttons">                         <!-- Container for all the buttons, laid out as a grid -->
+
+      <!-- Row 1 -->
+      <button class="btn function" data-action="clear">AC</button>       <!-- Clears everything. data-action tells JS what this button does -->
+      <button class="btn function" data-action="delete">DEL</button>     <!-- Deletes the last digit -->
+      <button class="btn operator" data-action="operator" data-value="/">÷</button>  <!-- Division; data-value stores the math symbol -->
+      <button class="btn operator" data-action="operator" data-value="*">×</button>  <!-- Multiplication -->
+
+      <!-- Row 2 -->
+      <button class="btn" data-action="number" data-value="7">7</button>  <!-- Number button; data-value holds the digit -->
+      <button class="btn" data-action="number" data-value="8">8</button>
+      <button class="btn" data-action="number" data-value="9">9</button>
+      <button class="btn operator" data-action="operator" data-value="-">−</button>  <!-- Subtraction -->
+
+      <!-- Row 3 -->
+      <button class="btn" data-action="number" data-value="4">4</button>
+      <button class="btn" data-action="number" data-value="5">5</button>
+      <button class="btn" data-action="number" data-value="6">6</button>
+      <button class="btn operator" data-action="operator" data-value="+">+</button>  <!-- Addition -->
+
+      <!-- Row 4 -->
+      <button class="btn" data-action="number" data-value="1">1</button>
+      <button class="btn" data-action="number" data-value="2">2</button>
+      <button class="btn" data-action="number" data-value="3">3</button>
+      <button class="btn operator" data-action="equals">=</button>       <!-- Shows the final result -->
+
+      <!-- Row 5 -->
+      <button class="btn zero" data-action="number" data-value="0">0</button>  <!-- "zero" class makes this button wider -->
+      <button class="btn" data-action="decimal">.</button>                    <!-- Adds a decimal point -->
+    </div>                                        <!-- Closes the buttons grid -->
+  </div>                                          <!-- Closes the calculator box -->
+
+  <script src="script.js"></script>               <!-- Loads our JavaScript at the end so the buttons already exist -->
+</body>
+</html>                                           <!-- Closes the page -->

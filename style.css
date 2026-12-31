@@ -1,0 +1,71 @@
+* {                                   /* The * selector applies to every element on the page */
+  box-sizing: border-box;             /* Padding and borders are included in an element's width */
+  margin: 0;                          /* Removes the browser's default outer spacing */
+  padding: 0;                         /* Removes the browser's default inner spacing */
+  font-family: Arial, sans-serif;     /* Uses Arial, or a generic sans-serif font as backup */
+}
+
+body {
+  display: flex;                      /* Turns on flexbox layout for the page */
+  justify-content: center;            /* Centers children horizontally */
+  align-items: center;                /* Centers children vertically */
+  min-height: 100vh;                  /* At least the full height of the browser window */
+  background: #1e1e2e;                /* Dark background color */
+}
+
+.calculator {
+  width: 300px;                       /* Fixed width for the calculator */
+  padding: 20px;                      /* Space between the edge and the content */
+  background: #2a2a3c;                /* Slightly lighter box color */
+  border-radius: 16px;                /* Rounded corners */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);  /* Soft shadow to make it look raised */
+}
+
+.display {
+  background: #111;                   /* Almost black screen */
+  color: #fff;                        /* White text */
+  font-size: 2.5rem;                  /* Large numbers */
+  text-align: right;                  /* Numbers align to the right, like a real calculator */
+  padding: 20px;                      /* Space inside the screen */
+  border-radius: 8px;                 /* Rounded corners */
+  margin-bottom: 16px;                /* Space between the screen and the buttons */
+  min-height: 80px;                   /* Keeps the screen a consistent height */
+  word-break: break-all;              /* Wraps very long numbers instead of overflowing */
+}
+
+.buttons {
+  display: grid;                      /* Arranges the buttons in a grid */
+  grid-template-columns: repeat(4, 1fr);  /* Four equal-width columns */
+  gap: 12px;                          /* Space between buttons */
+}
+
+.btn {
+  height: 60px;                       /* Button height */
+  font-size: 1.3rem;                  /* Text size */
+  border: none;                       /* Removes the default border */
+  border-radius: 10px;                /* Rounded corners */
+  cursor: pointer;                    /* Shows a hand cursor on hover */
+  background: #3d3d55;                /* Default button color */
+  color: #fff;                        /* White text */
+  transition: transform 0.1s, filter 0.1s;  /* Smooth animation when hovering or pressing */
+}
+
+.btn:hover {
+  filter: brightness(1.2);            /* Makes the button slightly brighter on hover */
+}
+
+.btn:active {
+  transform: scale(0.95);             /* Shrinks the button slightly while pressed */
+}
+
+.function {
+  background: #6c6c8a;                /* Grey color for AC and DEL */
+}
+
+.operator {
+  background: #ff9f43;                /* Orange color for operators and equals */
+}
+
+.zero {
+  grid-column: span 2;                /* Makes the 0 button take two columns */
+}
