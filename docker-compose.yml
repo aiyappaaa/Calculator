@@ -1,0 +1,31 @@
+services:
+  db:                                    # PostgreSQL database
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: calc
+      POSTGRES_PASSWORD: calcpass
+      POSTGRES_DB: calculator
+    volumes:
+      - calc-db-data:/var/lib/postgresql/data   # Keeps data when containers restart
+    healthcheck:                         # Tells Compose when the database is ready
+      test: ["CMD-SHELL", "pg_isready -U calc -d calculator"]
+      interval: 5s
+      retries: 10
+
+  api:                                   # FastAPI backend
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql://calc:calcpass@db:5432/calculator   # "db" is the database service name
+    depends_on:
+      db:
+        condition: service_healthy       # Wait until the database is ready
+    ports:
+      - "8000:8000"
+
+  web:                                   # Calculator frontend (Nginx)
+    build: .
+    ports:
+      - "80:80"
+
+volumes:
+  calc-db-data:
